@@ -215,6 +215,49 @@ module FixturePkg
     """
     typed(x::Int) = x + 1
 
+    # Two optional positional arguments: the signature is a three-part `Union`.
+    """
+        optional(a, b = 1, c = 2) -> Int
+
+    Sum `a`, `b` and `c`.
+
+    # Arguments
+    - `a`: the first value.
+    - `b = 1`: the second value.
+    - `c = 2`: the third value.
+
+    # Returns
+    The sum.
+
+    # Examples
+    ```jldoctest
+    julia> optional(1)
+    4
+    ```
+    """
+    optional(a, b = 1, c = 2) = a + b + c
+
+    """
+        optional_typed(x::T, y = one(T), z = zero(T)) where {T}
+
+    Sum `x`, `y` and `z`.
+
+    # Arguments
+    - `x::T`: the first value.
+    - `y = one(T)`: the second value.
+    - `z = zero(T)`: the third value.
+
+    # Returns
+    The sum, of type `T`.
+
+    # Examples
+    ```jldoctest
+    julia> optional_typed(1)
+    2
+    ```
+    """
+    optional_typed(x::T, y = one(T), z = zero(T)) where {T} = x + y + z
+
     """
         multi_paragraph(x) -> Int
 

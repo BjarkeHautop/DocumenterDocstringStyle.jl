@@ -70,6 +70,8 @@ end
     @test isempty(Fixtures.codes(:twomethods))
     @test isempty(Fixtures.codes(:fallback))
     @test isempty(Fixtures.codes(:typed))
+    @test isempty(Fixtures.codes(:optional))
+    @test isempty(Fixtures.codes(:optional_typed))
 end
 
 @testitem "Both markers warn and act as NOSCHEMA" tags = [:unit, :fast] setup = [Fixtures] begin

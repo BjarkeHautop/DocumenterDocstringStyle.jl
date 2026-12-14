@@ -7,13 +7,18 @@
 # nothing matched exactly and the intersecting set is used instead.
 function documented_methods(f, sig)
     sig === Union{} && return collect(methods(f)), true
-    body = Base.unwrap_unionall(sig)
-    # Docstrings of methods with type parameters store their signature as
-    # `Union{Tuple{T...}, Tuple{args...}} where T`; the second part holds the args.
-    body isa Union && (body = body.b)
-    argsig = Base.rewrap_unionall(body, sig)
+    # Docstrings of methods with optional positional arguments store their
+    # signature as `Union{Tuple{a}, Tuple{a, b}, ...}`, one part per
+    # generated method; each part is matched separately.
+    parts = Base.uniontypes(Base.unwrap_unionall(sig))
+    found = [documented_methods_part(f, body, sig) for body in parts]
+    all(last, found) || return unique(reduce(vcat, first.(found))), false
+    return unique(reduce(vcat, first.(found))), true
+end
+
+function documented_methods_part(f, body, sig)
     candidates = try
-        collect(methods(f, argsig))
+        collect(methods(f, Base.rewrap_unionall(body, sig)))
     catch
         Method[]
     end
